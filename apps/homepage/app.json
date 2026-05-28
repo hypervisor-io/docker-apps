@@ -1,0 +1,56 @@
+{
+  "name": "Homepage",
+  "slug": "homepage",
+  "description": "Modern, fully static, and highly customizable application dashboard with integrations for 100+ services.",
+  "icon": "icon.png",
+  "category": "monitoring",
+  "version": "latest",
+  "website": "https://gethomepage.dev",
+  "docs_url": "https://gethomepage.dev/configs/",
+  "supported_distros": [
+    "ubuntu-22.04",
+    "ubuntu-24.04",
+    "debian-11",
+    "debian-12",
+    "rocky-9",
+    "almalinux-9",
+    "centos-stream-9"
+  ],
+  "min_ram_mb": 128,
+  "min_storage_gb": 1,
+  "env": [
+    {
+      "key": "PUID",
+      "label": "User ID",
+      "default": "1000",
+      "required": false,
+      "type": "number",
+      "description": "UID for file permissions on mounted volumes"
+    },
+    {
+      "key": "PGID",
+      "label": "Group ID",
+      "default": "1000",
+      "required": false,
+      "type": "number",
+      "description": "GID for file permissions on mounted volumes"
+    },
+    {
+      "key": "HOMEPAGE_ALLOWED_HOSTS",
+      "label": "Allowed Hosts",
+      "default": "*",
+      "required": false,
+      "type": "text",
+      "description": "Comma-separated list of allowed hostnames for the dashboard (required as of v1.0; use * to allow all, or e.g. homepage.example.com,192.168.1.2:3000)"
+    }
+  ],
+  "ports": [
+    {
+      "container_port": 3000,
+      "default_host_port": 3000,
+      "protocol": "tcp",
+      "label": "Web UI",
+      "configurable": true
+    }
+  ]
+}

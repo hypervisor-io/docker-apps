@@ -1,0 +1,85 @@
+{
+  "name": "ZeroClaw",
+  "slug": "zeroclaw",
+  "description": "Ultra-lightweight AI agent framework written in Rust with sub-10ms cold starts and under 5MB memory footprint.",
+  "icon": "icon.png",
+  "category": "ai",
+  "version": "latest",
+  "website": "https://github.com/zeroclaw-labs/zeroclaw",
+  "docs_url": "https://github.com/zeroclaw-labs/zeroclaw#readme",
+  "supported_distros": [
+    "ubuntu-22.04",
+    "ubuntu-24.04",
+    "debian-12",
+    "rocky-9",
+    "almalinux-9"
+  ],
+  "min_ram_mb": 512,
+  "min_storage_gb": 2,
+  "env": [
+    {
+      "key": "ZEROCLAW_providers__models__anthropic__default__api_key",
+      "label": "Anthropic API Key",
+      "default": "",
+      "required": false,
+      "type": "password",
+      "description": "API key for Anthropic Claude models (get from console.anthropic.com); can also be configured in config.toml"
+    },
+    {
+      "key": "ZEROCLAW_providers__models__openai__default__api_key",
+      "label": "OpenAI API Key",
+      "default": "",
+      "required": false,
+      "type": "password",
+      "description": "API key for OpenAI models (get from platform.openai.com); can also be configured in config.toml"
+    },
+    {
+      "key": "ZEROCLAW_providers__models__openrouter__default__api_key",
+      "label": "OpenRouter API Key",
+      "default": "",
+      "required": false,
+      "type": "password",
+      "description": "API key for OpenRouter models (get from openrouter.ai/keys); can also be configured in config.toml"
+    },
+    {
+      "key": "ZEROCLAW_providers__models__openrouter__default__model",
+      "label": "OpenRouter Model",
+      "default": "",
+      "required": false,
+      "type": "text",
+      "description": "Model identifier for the OpenRouter default alias (e.g. anthropic/claude-sonnet-4-6)"
+    },
+    {
+      "key": "ZEROCLAW_DATA_DIR",
+      "label": "Data Directory",
+      "default": "/data",
+      "required": false,
+      "type": "text",
+      "description": "Directory where ZeroClaw stores config and persistent data inside the container"
+    },
+    {
+      "key": "LOG_LEVEL",
+      "label": "Log Level",
+      "default": "info",
+      "required": false,
+      "type": "select",
+      "options": [
+        { "label": "Error", "value": "error" },
+        { "label": "Warn", "value": "warn" },
+        { "label": "Info", "value": "info" },
+        { "label": "Debug", "value": "debug" },
+        { "label": "Trace", "value": "trace" }
+      ],
+      "description": "Logging verbosity level"
+    }
+  ],
+  "ports": [
+    {
+      "container_port": 42617,
+      "default_host_port": 42617,
+      "protocol": "tcp",
+      "label": "API Gateway",
+      "configurable": true
+    }
+  ]
+}

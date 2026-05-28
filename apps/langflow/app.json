@@ -1,0 +1,121 @@
+{
+  "name": "Langflow",
+  "slug": "langflow",
+  "description": "Visual framework for building multi-agent AI applications with drag-and-drop components and Python-based customization.",
+  "icon": "icon.png",
+  "category": "ai",
+  "version": "latest",
+  "website": "https://langflow.org",
+  "docs_url": "https://docs.langflow.org/",
+  "supported_distros": [
+    "ubuntu-22.04",
+    "ubuntu-24.04",
+    "debian-12",
+    "rocky-9",
+    "almalinux-9"
+  ],
+  "min_ram_mb": 2048,
+  "min_storage_gb": 10,
+  "env": [
+    {
+      "key": "LANGFLOW_AUTO_LOGIN",
+      "label": "Auto Login",
+      "default": "true",
+      "required": false,
+      "type": "select",
+      "options": ["true", "false"],
+      "description": "Enable automatic login without authentication (set to false to require login)"
+    },
+    {
+      "key": "LANGFLOW_SUPERUSER",
+      "label": "Admin Username",
+      "default": "admin",
+      "required": false,
+      "type": "text",
+      "description": "Superuser username (used when auto login is disabled)"
+    },
+    {
+      "key": "LANGFLOW_SUPERUSER_PASSWORD",
+      "label": "Admin Password",
+      "default": "",
+      "required": false,
+      "type": "password",
+      "generate": true,
+      "description": "Superuser password (used when auto login is disabled)"
+    },
+    {
+      "key": "LANGFLOW_SECRET_KEY",
+      "label": "Secret Key",
+      "default": "",
+      "required": false,
+      "type": "password",
+      "generate": true,
+      "description": "Secret key for encrypting sensitive data and signing tokens"
+    },
+    {
+      "key": "OPENAI_API_KEY",
+      "label": "OpenAI API Key",
+      "default": "",
+      "required": false,
+      "type": "password",
+      "description": "OpenAI API key; exposed as a global variable in flows and can also be configured in the Web UI"
+    },
+    {
+      "key": "ANTHROPIC_API_KEY",
+      "label": "Anthropic API Key",
+      "default": "",
+      "required": false,
+      "type": "password",
+      "description": "Anthropic API key; exposed as a global variable in flows and can also be configured in the Web UI"
+    },
+    {
+      "key": "GOOGLE_API_KEY",
+      "label": "Google AI API Key",
+      "default": "",
+      "required": false,
+      "type": "password",
+      "description": "Google AI / Gemini API key; exposed as a global variable in flows and can also be configured in the Web UI"
+    },
+    {
+      "key": "GROQ_API_KEY",
+      "label": "Groq API Key",
+      "default": "",
+      "required": false,
+      "type": "password",
+      "description": "Groq API key; exposed as a global variable in flows and can also be configured in the Web UI"
+    },
+    {
+      "key": "MISTRAL_API_KEY",
+      "label": "Mistral API Key",
+      "default": "",
+      "required": false,
+      "type": "password",
+      "description": "Mistral API key; exposed as a global variable in flows and can also be configured in the Web UI"
+    },
+    {
+      "key": "LANGFLOW_DATABASE_URL",
+      "label": "Database URL",
+      "default": "",
+      "required": false,
+      "type": "text",
+      "description": "Database connection URL (defaults to local SQLite; use postgresql:// for production)"
+    },
+    {
+      "key": "LANGFLOW_CONFIG_DIR",
+      "label": "Config Directory",
+      "default": "/app/langflow",
+      "required": false,
+      "type": "text",
+      "description": "Directory for Langflow configuration and data storage"
+    }
+  ],
+  "ports": [
+    {
+      "container_port": 7860,
+      "default_host_port": 7860,
+      "protocol": "tcp",
+      "label": "Web UI",
+      "configurable": true
+    }
+  ]
+}

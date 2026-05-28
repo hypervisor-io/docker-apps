@@ -1,0 +1,72 @@
+{
+  "name": "Rocket.Chat",
+  "slug": "rocket-chat",
+  "description": "Open-source team communication platform with channels, direct messaging, video calls, and extensive integrations.",
+  "icon": "icon.png",
+  "category": "communication",
+  "version": "latest",
+  "website": "https://rocket.chat",
+  "docs_url": "https://docs.rocket.chat/",
+  "supported_distros": [
+    "ubuntu-22.04",
+    "ubuntu-24.04",
+    "debian-12",
+    "rocky-9",
+    "almalinux-9"
+  ],
+  "min_ram_mb": 1024,
+  "min_storage_gb": 10,
+  "env": [
+    {
+      "key": "ROOT_URL",
+      "label": "Site URL",
+      "default": "http://localhost:3000",
+      "required": true,
+      "type": "text",
+      "description": "Public URL of your Rocket.Chat instance"
+    },
+    {
+      "key": "ADMIN_USERNAME",
+      "label": "Admin Username",
+      "default": "admin",
+      "required": true,
+      "type": "text",
+      "description": "Username for the initial admin account"
+    },
+    {
+      "key": "ADMIN_PASS",
+      "label": "Admin Password",
+      "default": "",
+      "required": true,
+      "type": "password",
+      "generate": true,
+      "description": "Password for the initial admin account"
+    },
+    {
+      "key": "ADMIN_EMAIL",
+      "label": "Admin Email",
+      "default": "admin@example.com",
+      "required": true,
+      "type": "text",
+      "description": "Email address for the initial admin account"
+    },
+    {
+      "key": "OVERWRITE_SETTING_Show_Setup_Wizard",
+      "label": "Show Setup Wizard",
+      "default": "completed",
+      "required": false,
+      "type": "select",
+      "options": ["pending", "completed"],
+      "description": "Set to 'completed' to skip the setup wizard on first launch"
+    }
+  ],
+  "ports": [
+    {
+      "container_port": 3000,
+      "default_host_port": 3000,
+      "protocol": "tcp",
+      "label": "Web UI",
+      "configurable": true
+    }
+  ]
+}

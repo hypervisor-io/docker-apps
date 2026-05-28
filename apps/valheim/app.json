@@ -1,0 +1,114 @@
+{
+  "name": "Valheim Server",
+  "slug": "valheim",
+  "description": "Dedicated Valheim multiplayer server with automatic updates, world backups, and BepInEx mod support.",
+  "icon": "icon.png",
+  "category": "gaming",
+  "version": "latest",
+  "website": "https://github.com/lloesche/valheim-server-docker",
+  "docs_url": "https://github.com/lloesche/valheim-server-docker#environment-variables",
+  "supported_distros": [
+    "ubuntu-22.04",
+    "ubuntu-24.04",
+    "debian-12",
+    "rocky-9",
+    "almalinux-9"
+  ],
+  "min_ram_mb": 4096,
+  "min_storage_gb": 10,
+  "env": [
+    {
+      "key": "SERVER_NAME",
+      "label": "Server Name",
+      "default": "My Valheim Server",
+      "required": true,
+      "type": "text",
+      "description": "Name displayed in the server browser"
+    },
+    {
+      "key": "WORLD_NAME",
+      "label": "World Name",
+      "default": "Dedicated",
+      "required": true,
+      "type": "text",
+      "description": "Name of the Valheim world"
+    },
+    {
+      "key": "SERVER_PASS",
+      "label": "Server Password",
+      "default": "",
+      "required": true,
+      "type": "password",
+      "generate": true,
+      "description": "Password to join the server (minimum 5 characters)"
+    },
+    {
+      "key": "SERVER_PUBLIC",
+      "label": "Public Server",
+      "default": "true",
+      "required": false,
+      "type": "select",
+      "options": [
+        { "label": "Yes", "value": "true" },
+        { "label": "No", "value": "false" }
+      ],
+      "description": "Whether the server is listed in the public server browser"
+    },
+    {
+      "key": "BACKUPS_ENABLED",
+      "label": "Enable Backups",
+      "default": "true",
+      "required": false,
+      "type": "select",
+      "options": [
+        { "label": "Yes", "value": "true" },
+        { "label": "No", "value": "false" }
+      ],
+      "description": "Enable automatic world backups"
+    },
+    {
+      "key": "BACKUPS_INTERVAL",
+      "label": "Backup Interval (seconds)",
+      "default": "43200",
+      "required": false,
+      "type": "number",
+      "description": "Time in seconds between automatic backups (default 12 hours)"
+    },
+    {
+      "key": "BACKUPS_MAX_AGE",
+      "label": "Backup Max Age (days)",
+      "default": "3",
+      "required": false,
+      "type": "number",
+      "description": "Maximum age of backup files in days before they are deleted"
+    },
+    {
+      "key": "UPDATE_ON_STARTUP",
+      "label": "Update on Startup",
+      "default": "true",
+      "required": false,
+      "type": "select",
+      "options": [
+        { "label": "Yes", "value": "true" },
+        { "label": "No", "value": "false" }
+      ],
+      "description": "Automatically update the Valheim server on container startup"
+    }
+  ],
+  "ports": [
+    {
+      "container_port": 2456,
+      "default_host_port": 2456,
+      "protocol": "udp",
+      "label": "Game Port",
+      "configurable": true
+    },
+    {
+      "container_port": 2457,
+      "default_host_port": 2457,
+      "protocol": "udp",
+      "label": "Query Port",
+      "configurable": true
+    }
+  ]
+}

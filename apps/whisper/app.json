@@ -1,0 +1,67 @@
+{
+  "name": "Whisper",
+  "slug": "whisper",
+  "description": "OpenAI Whisper speech-to-text web service for automatic speech recognition and audio transcription.",
+  "icon": "icon.png",
+  "category": "ai",
+  "version": "latest",
+  "website": "https://github.com/ahmetoner/whisper-asr-webservice",
+  "docs_url": "https://ahmetoner.github.io/whisper-asr-webservice/",
+  "supported_distros": [
+    "ubuntu-22.04",
+    "ubuntu-24.04",
+    "debian-12",
+    "rocky-9",
+    "almalinux-9"
+  ],
+  "min_ram_mb": 4096,
+  "min_storage_gb": 10,
+  "env": [
+    {
+      "key": "ASR_MODEL",
+      "label": "ASR Model",
+      "default": "base",
+      "required": true,
+      "type": "select",
+      "options": [
+        { "label": "Tiny", "value": "tiny" },
+        { "label": "Base", "value": "base" },
+        { "label": "Small", "value": "small" },
+        { "label": "Medium", "value": "medium" },
+        { "label": "Large", "value": "large" },
+        { "label": "Large V2", "value": "large-v2" },
+        { "label": "Large V3", "value": "large-v3" }
+      ],
+      "description": "Whisper model size - larger models are more accurate but require more resources"
+    },
+    {
+      "key": "ASR_ENGINE",
+      "label": "ASR Engine",
+      "default": "openai_whisper",
+      "required": true,
+      "type": "select",
+      "options": [
+        { "label": "OpenAI Whisper", "value": "openai_whisper" },
+        { "label": "Faster Whisper", "value": "faster_whisper" }
+      ],
+      "description": "Speech recognition engine to use"
+    },
+    {
+      "key": "ASR_MODEL_PATH",
+      "label": "Model Cache Path",
+      "default": "/root/.cache/whisper",
+      "required": false,
+      "type": "text",
+      "description": "Path where downloaded models are cached inside the container"
+    }
+  ],
+  "ports": [
+    {
+      "container_port": 9000,
+      "default_host_port": 9000,
+      "protocol": "tcp",
+      "label": "API",
+      "configurable": true
+    }
+  ]
+}

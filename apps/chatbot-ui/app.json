@@ -1,0 +1,87 @@
+{
+  "name": "Chatbot UI",
+  "slug": "chatbot-ui",
+  "description": "Open-source ChatGPT-like interface for interacting with OpenAI models through a clean, self-hosted web app.",
+  "icon": "icon.png",
+  "category": "ai",
+  "version": "main",
+  "website": "https://chatbotui.com",
+  "docs_url": "https://github.com/mckaywrigley/chatbot-ui#readme",
+  "supported_distros": [
+    "ubuntu-22.04",
+    "ubuntu-24.04",
+    "debian-12",
+    "rocky-9",
+    "almalinux-9"
+  ],
+  "min_ram_mb": 512,
+  "min_storage_gb": 2,
+  "env": [
+    {
+      "key": "OPENAI_API_KEY",
+      "label": "OpenAI API Key",
+      "default": "",
+      "required": true,
+      "type": "password",
+      "description": "API key from OpenAI for accessing GPT models"
+    },
+    {
+      "key": "ANTHROPIC_API_KEY",
+      "label": "Anthropic API Key",
+      "default": "",
+      "required": false,
+      "type": "password",
+      "description": "Anthropic API key for Claude models; can also be configured in the Web UI"
+    },
+    {
+      "key": "GOOGLE_GEMINI_API_KEY",
+      "label": "Google Gemini API Key",
+      "default": "",
+      "required": false,
+      "type": "password",
+      "description": "Google Gemini API key; can also be configured in the Web UI"
+    },
+    {
+      "key": "OPENAI_API_HOST",
+      "label": "OpenAI API Host",
+      "default": "https://api.openai.com",
+      "required": false,
+      "type": "text",
+      "description": "Custom OpenAI API endpoint URL for compatible providers"
+    },
+    {
+      "key": "OPENAI_API_TYPE",
+      "label": "OpenAI API Type",
+      "default": "openai",
+      "required": false,
+      "type": "select",
+      "options": ["openai", "azure"],
+      "description": "API type to use (openai or azure for Azure OpenAI Service)"
+    },
+    {
+      "key": "OPENAI_ORGANIZATION",
+      "label": "OpenAI Organization",
+      "default": "",
+      "required": false,
+      "type": "text",
+      "description": "OpenAI organization ID if you belong to multiple organizations"
+    },
+    {
+      "key": "DEFAULT_MODEL",
+      "label": "Default Model",
+      "default": "gpt-4",
+      "required": false,
+      "type": "text",
+      "description": "Default OpenAI model to use for conversations (e.g. gpt-4, gpt-3.5-turbo)"
+    }
+  ],
+  "ports": [
+    {
+      "container_port": 3000,
+      "default_host_port": 3000,
+      "protocol": "tcp",
+      "label": "Web UI",
+      "configurable": true
+    }
+  ]
+}

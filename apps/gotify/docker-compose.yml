@@ -1,0 +1,13 @@
+services:
+  gotify:
+    image: gotify/server:latest
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${HOST_PORT_80:-8080}:80"
+    volumes:
+      - gotify_data:/app/data
+
+volumes:
+  gotify_data:
